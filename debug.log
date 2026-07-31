@@ -1,0 +1,8 @@
+[0728/212523.587:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:108] CreateFile: Access is denied. (0x5)
+[0728/212524.321:ERROR:third_party\crashpad\crashpad\client\crashpad_client_win.cc:869] not connected
+[0728/212538.792:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:108] CreateFile: Access is denied. (0x5)
+[0728/212539.006:ERROR:third_party\crashpad\crashpad\client\crashpad_client_win.cc:869] not connected
+[0728/212624.490:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:108] CreateFile: Access is denied. (0x5)
+[0728/212624.660:ERROR:third_party\crashpad\crashpad\client\crashpad_client_win.cc:869] not connected
+[0728/212649.994:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:108] CreateFile: Access is denied. (0x5)
+[0728/212650.195:ERROR:third_party\crashpad\crashpad\client\crashpad_client_win.cc:869] not connected

@@ -1,0 +1,17 @@
+{
+  "name": "qa-practice",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "cy": "cypress open",
+    "cy:run": "cypress run",
+    "test:e2e": "cypress run --e2e",
+    "typecheck": "tsc --noEmit",
+    "typecheck:cypress": "tsc --project cypress/tsconfig.json --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "cypress": "^15.0.0",
+    "typescript": "^5.0.0"
+  }
+}
