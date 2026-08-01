@@ -25,7 +25,9 @@ Cypress.Commands.add('loginAsAdmin',(email = process.env.TODO_ADMIN_EMAIL as str
       .should("contain.text", "Login")
       .should("not.be.disabled")
       .click()
-      .wait(4500)
+      .wait(2500)
+      .click()
+      .wait(4000)
 
     // cy.url()
     //   .should('include', '/admin/dashboard/todos').as('adminDashboardUrl')
