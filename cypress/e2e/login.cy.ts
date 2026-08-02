@@ -1,5 +1,3 @@
-const email = process.env.TODO_ADMIN_EMAIL as string
-
 describe("login functionality", ()=>{
   beforeEach(()=>{
     cy.visit('/login')
@@ -37,7 +35,29 @@ describe("login functionality", ()=>{
 
   })
 
-  it.skip("should not login with wrong credentials", ()=>{
+  // wrong pass
+  it("should not login with wrong credentials", ()=>{
     cy.loginAsAdmin('dommaish@example.com', '09657876')
+    cy.contains(/login failed. please check your credentials and try again/i).wait(2000)
   })
+
+  // wrong | non-existing email
+  it("should not login with non-existing email", ()=>{
+    cy.loginAsAdmin('nonexisting@example.com', '09657876')
+    cy.contains(/login failed. please check your credentials and try again/i)
+  })
+
+  // null values & clicking submit btn
+   it("should demand valid inputs", ()=>{
+    cy.visit('/login')
+    cy.getDataTest('login-submit-btn')
+      .should("be.visible")
+      .should("have.attr", 'type', 'submit')
+      .should("contain.text", "Login")
+      .should("not.be.disabled")
+      .click()
+    cy.contains(/email is required/i)
+    cy.contains(/min 6 characters/i)
+  })
+
 })
