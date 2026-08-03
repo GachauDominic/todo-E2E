@@ -75,7 +75,57 @@ describe("signup test", ()=>{
       })
       
     cy.url().should('include', '/register/verify')
-    
-
   })
+
+  it("should demand validation on empty input fields", ()=>{
+    cy.getDataTest('register-btn')
+      .should('have.attr', 'type', 'submit')
+      .should('not.be.disabled')
+      .click()
+    
+    cy.contains(/First name is required/i)
+    cy.contains(/Last name is required/i)
+    cy.contains(/Email is required/i)
+    cy.contains(/Min 6 characters/i)
+    cy.contains(/Confirm password is required/i)
+  })
+
+  it("should reject non-matching passwords", ()=>{
+    cy.getDataTest('signup-field')
+      .should('be.visible')
+      .within(()=>{
+      cy.contains(/account registration/i)
+      cy.getDataTest("signup-firstName")
+      cy.getDataTest("signup-lastName")
+      cy.getDataTest("signup-email")
+      cy.getDataTest("signup-password")
+      cy.getDataTest("signup-confirmPassword")
+    })
+
+    cy.getDataTest("signup-firstName")
+      .type('new')
+
+    cy.getDataTest("signup-lastName")
+      .type('test user')
+    
+    cy.getDataTest("signup-email")
+      .should('have.attr', 'type', 'email')
+      .type('testuser@example.com')
+
+    cy.getDataTest("signup-password")
+      .should('have.attr', 'type', 'password')
+      .type('testuser123')
+
+    cy.getDataTest("signup-confirmPassword")
+      .should('have.attr', 'type', 'password')
+      .type('dontmatch123')
+
+    cy.getDataTest('register-btn')
+      .should('have.attr', 'type', 'submit')
+      .should('not.be.disabled')
+      .click()
+      
+    cy.contains(/Passwords must match/i)
+  })
+
 })
