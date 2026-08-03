@@ -3,7 +3,7 @@ describe('todo app spec', () => {
     cy.visit('/')
   })
   
-  it.skip('contains correct welcome text', () => {
+  it('contains correct welcome text', () => {
     cy.get('[data-test="welcome-header"]').contains(/welcome to todopro!/i)
     
     cy.getDataTest('welcome-header').should('contain.text', 'Welcome to TodoPro!')
