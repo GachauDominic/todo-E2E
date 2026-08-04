@@ -27,14 +27,33 @@ Cypress.Commands.add('loginAsAdmin',(email = process.env.TODO_ADMIN_EMAIL as str
       .click()
       .wait(2500)
       .click()
-      .wait(2500)
+      .wait(2500)      
+})
 
-    // cy.url()
-    //   .should('include', '/admin/dashboard/todos').as('adminDashboardUrl')
+// login as user
+Cypress.Commands.add('loginAsUser',(email = process.env.TODO_USER_EMAIL as string, password = process.env.TODO_USER_PASS as string )=>{
+  cy.visit('/login')
+    // get the email input
+    cy.getDataTest('login-email-input')
+      .should("be.visible")
+      .should("have.attr", 'type', 'email')
+      .type(email)
+    
+    cy.getDataTest('login-password-input')
+      .should("be.visible")
+      .should("have.attr", 'type', 'password')
+      .type(password)
 
-    // assert we are in the admin dashboard  
-    // cy.get('body').should("contain.text", "Welcome to your Admin Dashboard")
-      
+    cy.getDataTest('login-submit-btn')
+      .should("be.visible")
+      .should("have.attr", 'type', 'submit')
+      .should("contain.text", "Login")
+      .should("not.be.disabled")
+      .click()
+      .wait(3500)
+      .click()
+      .wait(3500)
+
 })
 
 /* eslint-disable @typescript-eslint/no-namespace */
@@ -44,6 +63,7 @@ declare global {
     interface Chainable {
     getDataTest(value: string): Chainable<JQuery<HTMLElement>>;
     loginAsAdmin(email: string, password:string): Chainable<void>
+    loginAsUser(email: string, password:string): Chainable<void>
     }
   }
 }

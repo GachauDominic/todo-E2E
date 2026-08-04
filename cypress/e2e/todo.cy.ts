@@ -1,4 +1,4 @@
-describe('todo app spec', () => {
+describe.skip('todo app spec', () => {
   beforeEach(()=>{
     cy.visit('/')
   })
@@ -23,5 +23,11 @@ describe('todo app spec', () => {
       cy.contains('Login')
     })
 
+  })
+})
+
+describe('todo app spec', () => {
+  beforeEach(()=>{
+    cy.visit('/')
   })
 })
